@@ -1,0 +1,147 @@
+/* AI Elements: Workflow. React Flow canvas, nodes, edges and canvas chrome.
+   React Flow's base.css only lays things out; every colour comes from the variables below. */
+@layer components {
+  .vdc-canvas {
+    --xy-edge-stroke: var(--ink-3);
+    --xy-edge-stroke-width: 1.5;
+    --xy-edge-stroke-selected: var(--ink-1);
+    --xy-connectionline-stroke: var(--ink-2);
+    --xy-connectionline-stroke-width: 1.5;
+    --xy-handle-background-color: var(--ink-2);
+    --xy-handle-border-color: var(--bg-raised);
+    --xy-background-pattern-color: rgb(var(--shade) / 0.18);
+    --xy-minimap-background-color: var(--bg-raised);
+    --xy-minimap-mask-background-color: rgb(var(--shade) / 0.08);
+    --xy-minimap-node-background-color: var(--bg-3);
+    --xy-selection-background-color: rgb(var(--shade) / 0.05);
+    --xy-selection-border: 1px dashed var(--ink-3);
+    --xy-attribution-background-color: rgb(var(--hilite) / 0.6);
+    border-radius: inherit;
+    color: var(--ink-1);
+    font-family: var(--font-sans);
+  }
+  .vdc-canvas .react-flow__attribution a {
+    color: var(--ink-3);
+  }
+  .vdc-canvas .react-flow__minimap {
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+
+  /* ── Handles ────────────────────────────────────────────────────────── */
+  .vdc-canvas .react-flow__handle {
+    width: 0.7143rem;
+    height: 0.7143rem;
+    border: 2px solid var(--xy-handle-border-color);
+    border-radius: 50%;
+    background: var(--xy-handle-background-color);
+  }
+  .vdc-canvas .react-flow__handle.connectingfrom,
+  .vdc-canvas .react-flow__handle.connectionindicator:hover {
+    background: var(--bg-5);
+  }
+
+  /* ── Node ───────────────────────────────────────────────────────────── */
+  .vdc-node {
+    gap: 0;
+    width: 18rem;
+    padding: 0;
+  }
+  .react-flow__node.selected .vdc-node {
+    outline: 2px solid var(--bg-5);
+    outline-offset: 2px;
+  }
+  .vdc-node-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-3) var(--space-4);
+    border-start-start-radius: var(--radius-3);
+    border-start-end-radius: var(--radius-3);
+    background: var(--bg-2);
+    box-shadow: inset 0 -1px 0 var(--line-1);
+  }
+  .vdc-node-title {
+    grid-column: 1;
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .vdc-node-description {
+    grid-column: 1;
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .vdc-node-action {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-items: center;
+    gap: var(--space-1);
+    align-self: center;
+  }
+  .vdc-node-content {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+  }
+  .vdc-node-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-end-start-radius: var(--radius-3);
+    border-end-end-radius: var(--radius-3);
+    background: var(--bg-2);
+    box-shadow: inset 0 1px 0 var(--line-1);
+    color: var(--ink-2);
+    font-size: var(--text-sm);
+  }
+
+  /* ── Edges ──────────────────────────────────────────────────────────── */
+  .vdc-edge-temporary {
+    --xy-edge-stroke: var(--ink-3);
+    stroke-dasharray: 0.4286rem 0.4286rem;
+  }
+  .vdc-edge-animated {
+    --xy-edge-stroke: var(--ink-2);
+  }
+  .vdc-edge-dot {
+    fill: var(--state-running);
+    stroke: var(--bg-raised);
+    stroke-width: 2;
+  }
+  .vdc-connection-path {
+    stroke: var(--ink-2);
+    stroke-width: 1.5;
+  }
+  .vdc-connection-dot {
+    fill: var(--bg-raised);
+    stroke: var(--ink-2);
+    stroke-width: 1.5;
+  }
+
+  /* ── Panel, controls, toolbar ───────────────────────────────────────── */
+  .vdc-flow-panel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-3);
+    color: var(--ink-1);
+    font-size: var(--text-sm);
+  }
+  .vdc-flow-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-3);
+    color: var(--ink-1);
+  }
+}
