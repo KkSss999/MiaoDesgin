@@ -1,0 +1,292 @@
+/* VDC components. No motion yet: every state change is instant until each component gets
+   its own motion pass. */
+
+@layer components {
+  /* ── Button ─────────────────────────────────────────────────────────── */
+  .vdc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--control-md);
+    padding: 0 var(--space-4);
+    border: 0;
+    border-radius: var(--radius-2);
+    font: inherit;
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+  }
+  .vdc-button svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+    flex: none;
+  }
+  .vdc-button[data-size="sm"] {
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    font-size: var(--text-sm);
+  }
+  .vdc-button[data-size="lg"] {
+    height: var(--control-lg);
+    padding: 0 var(--space-5);
+  }
+
+  /* Primary: the one solid ink button per view. */
+  .vdc-button[data-variant="primary"] {
+    background: var(--sheen), var(--ink-1);
+    color: var(--ink-on-strong);
+    box-shadow: var(--shadow-1);
+  }
+  .vdc-button[data-variant="primary"]:hover:not(:disabled) {
+    background: var(--sheen), color-mix(in srgb, var(--ink-1) 86%, var(--bg-1));
+  }
+
+  /* Secondary: a raised solid key. */
+  .vdc-button[data-variant="secondary"] {
+    background: var(--fill-raised);
+    color: var(--ink-1);
+    box-shadow: var(--shadow-1);
+  }
+  .vdc-button[data-variant="secondary"]:hover:not(:disabled) {
+    background: linear-gradient(var(--tint-hover), var(--tint-hover)), var(--fill-raised);
+  }
+
+  /* Ghost: flat until touched. */
+  .vdc-button[data-variant="ghost"] {
+    background: transparent;
+    color: var(--ink-2);
+  }
+  .vdc-button[data-variant="ghost"]:hover:not(:disabled) {
+    background: var(--tint-hover);
+    color: var(--ink-1);
+  }
+
+  /* Pressed keys sink into the surface. */
+  .vdc-button[data-variant="primary"]:active:not(:disabled),
+  .vdc-button[data-variant="secondary"]:active:not(:disabled) {
+    box-shadow: var(--shadow-inset);
+    transform: translateY(1px);
+  }
+  .vdc-button[data-variant="ghost"]:active:not(:disabled) {
+    background: var(--tint-press);
+  }
+
+  .vdc-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .vdc-button[data-icon-only] {
+    width: var(--control-md);
+    padding: 0;
+  }
+  .vdc-button[data-icon-only][data-size="sm"] {
+    width: var(--control-sm);
+  }
+  .vdc-button[data-icon-only][data-size="lg"] {
+    width: var(--control-lg);
+  }
+
+  /* ── Input ──────────────────────────────────────────────────────────── */
+  .vdc-input {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-2);
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+    color: var(--ink-1);
+  }
+  .vdc-input[data-size="sm"] {
+    height: var(--control-sm);
+    font-size: var(--text-sm);
+  }
+  .vdc-input[data-size="lg"] {
+    height: var(--control-lg);
+  }
+  .vdc-input:focus-within {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px var(--line-focus);
+  }
+  .vdc-input > svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+    flex: none;
+    color: var(--ink-3);
+  }
+  .vdc-input > input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+  .vdc-input > input::placeholder {
+    color: var(--ink-3);
+  }
+  .vdc-input[data-disabled] {
+    opacity: 0.45;
+  }
+
+  /* ── Card ───────────────────────────────────────────────────────────── */
+  .vdc-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-3);
+    color: var(--ink-1);
+  }
+  .vdc-card-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .vdc-card-body {
+    color: var(--ink-2);
+    font-size: var(--text-md);
+  }
+  .vdc-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+  }
+  button.vdc-card {
+    border: 0;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  button.vdc-card:hover {
+    background: linear-gradient(var(--tint-hover), var(--tint-hover)), var(--fill-raised);
+  }
+
+  /* ── Segmented control ──────────────────────────────────────────────── */
+  .vdc-segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-2);
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+  }
+  .vdc-segmented > button {
+    height: calc(var(--control-md) - 6px);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: calc(var(--radius-2) - 3px);
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .vdc-segmented[data-size="sm"] > button {
+    height: calc(var(--control-sm) - 6px);
+  }
+  .vdc-segmented > button:hover {
+    color: var(--ink-1);
+  }
+  .vdc-segmented > button[aria-checked="true"] {
+    background: var(--fill-raised);
+    color: var(--ink-1);
+    box-shadow: var(--shadow-1);
+  }
+
+  /* ── Switch ─────────────────────────────────────────────────────────── */
+  .vdc-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-1);
+    font: inherit;
+    cursor: pointer;
+  }
+  .vdc-switch-track {
+    position: relative;
+    width: 2.5714rem;
+    height: 1.4286rem;
+    flex: none;
+    border-radius: 999px;
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+  }
+  .vdc-switch-thumb {
+    position: absolute;
+    top: 0.1429rem;
+    left: 0.1429rem;
+    width: 1.1429rem;
+    height: 1.1429rem;
+    border-radius: 50%;
+    background: var(--fill-raised);
+    box-shadow: var(--shadow-1);
+  }
+  .vdc-switch[aria-checked="true"] .vdc-switch-track {
+    background: var(--bg-5);
+  }
+  .vdc-switch[aria-checked="true"] .vdc-switch-thumb {
+    transform: translateX(1.1429rem);
+  }
+  .vdc-switch:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ── Status ─────────────────────────────────────────────────────────── */
+  .vdc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--ink-1);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .vdc-status::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--vdc-status-color);
+  }
+  /* Orange never carries text, so "running" keeps ink text beside an orange dot. */
+  .vdc-status[data-kind="running"] {
+    --vdc-status-color: var(--state-running);
+  }
+  .vdc-status[data-kind="waiting"] {
+    --vdc-status-color: var(--state-waiting);
+  }
+  .vdc-status[data-kind="done"] {
+    --vdc-status-color: var(--state-done);
+    color: var(--state-done);
+  }
+  .vdc-status[data-kind="failed"] {
+    --vdc-status-color: var(--state-failed);
+    color: var(--state-failed);
+  }
+  .vdc-status[data-kind="unknown"] {
+    --vdc-status-color: var(--state-unknown);
+    color: var(--ink-2);
+  }
+  .vdc-status[data-kind="unknown"]::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--vdc-status-color);
+  }
+}

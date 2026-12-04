@@ -1,0 +1,79 @@
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg-1);
+    color: var(--ink-1);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--line-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .vdc-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .vdc-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Solid material: three raised levels and one sunken. */
+  .vdc-solid-1,
+  .vdc-solid-2,
+  .vdc-solid-3 {
+    background: var(--fill-raised);
+  }
+  .vdc-solid-1 {
+    box-shadow: var(--shadow-1);
+  }
+  .vdc-solid-2 {
+    box-shadow: var(--shadow-2);
+  }
+  .vdc-solid-3 {
+    box-shadow: var(--shadow-3);
+  }
+  .vdc-sunken {
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+  }
+
+  /* Liquid glass, opt-in. Falls back to a near-opaque fill without blur support or when
+     reduced transparency is asked for. */
+  .vdc-glass {
+    background: var(--glass-sheen), var(--glass-fill);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .vdc-glass {
+      background: var(--glass-sheen), var(--glass-fallback);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .vdc-glass {
+      background: var(--glass-fallback);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}

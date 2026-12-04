@@ -1,0 +1,223 @@
+/* VDC design tokens. Source of truth: docs/tokens.md.
+   Both themes share variable names; only values change. Tokens whose names fall in a
+   Tailwind namespace (text, radius, shadow, font, ease) live in `@theme static`, so the
+   same variable drives plain CSS and the utilities. */
+
+@theme static {
+  /* ── Type ───────────────────────────────────────────────────────────── */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9286rem;
+  --text-sm--line-height: 1.5;
+  --text-md: 1rem;
+  --text-md--line-height: 1.6;
+  --text-lg: 1.1429rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5714rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.2857rem;
+  --text-2xl--line-height: 1.1;
+
+  /* ── Radius ─────────────────────────────────────────────────────────── */
+  --radius-*: initial;
+  --radius-1: 0.2857rem;
+  --radius-2: 0.5714rem;
+  --radius-3: 0.8571rem;
+  --radius-4: 1.1429rem;
+
+  /* ── Depth (light values; the dark theme overrides them below) ─────── */
+  /* Every raised level stacks: a top inner light, a bottom inner shade, a hairline ring and
+     a two-layer warm drop shadow. The sunken level reverses the inner light. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --shadow-inset:
+    inset 0 1px 3px rgb(var(--shade) / 0.14), inset 0 0 0 1px rgb(var(--shade) / 0.06),
+    inset 0 -1px 0 rgb(var(--hilite) / 0.8);
+  --shadow-1:
+    inset 0 1px 0 rgb(var(--hilite) / 1), inset 0 -1px 0 rgb(var(--shade) / 0.06),
+    0 0 0 1px rgb(var(--shade) / 0.08), 0 1px 2px rgb(var(--shade) / 0.12),
+    0 2px 6px rgb(var(--shade) / 0.08);
+  --shadow-2:
+    inset 0 1px 0 rgb(var(--hilite) / 1), inset 0 -1px 0 rgb(var(--shade) / 0.06),
+    0 0 0 1px rgb(var(--shade) / 0.07), 0 2px 4px rgb(var(--shade) / 0.08),
+    0 8px 20px rgb(var(--shade) / 0.12);
+  --shadow-3:
+    inset 0 1px 0 rgb(var(--hilite) / 1), 0 0 0 1px rgb(var(--shade) / 0.08),
+    0 4px 10px rgb(var(--shade) / 0.1), 0 20px 48px rgb(var(--shade) / 0.2);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  /* ── Background, five steps ─────────────────────────────────────────── */
+  --bg-1: #fffbfa;
+  --bg-2: #f7f3f1;
+  --bg-3: #ece6e3;
+  --bg-4: #ffc6a3;
+  --bg-5: #fc631a;
+  --bg-raised: #ffffff;
+
+  /* ── Text ───────────────────────────────────────────────────────────── */
+  --ink-1: #141413;
+  --ink-2: #5c5652;
+  --ink-3: #8a837e;
+  --ink-on-strong: var(--bg-1);
+
+  /* ── Lines ──────────────────────────────────────────────────────────── */
+  --line-1: rgb(var(--shade) / 0.08);
+  --line-2: rgb(var(--shade) / 0.14);
+  --line-focus: var(--bg-5);
+
+  /* ── States ─────────────────────────────────────────────────────────── */
+  --state-running: var(--bg-5);
+  --state-waiting: var(--ink-1);
+  --state-done: #16753f;
+  --state-failed: #c2281d;
+  --state-unknown: var(--ink-3);
+
+  /* Channels every shade and highlight is built from: the ink side and the light side. */
+  --shade: 20 20 19;
+  --hilite: 255 255 255;
+
+  /* The primary button's soft top light. */
+  --sheen: linear-gradient(rgb(var(--hilite) / 0.06), rgb(var(--hilite) / 0));
+  /* Hover and press tints laid over any surface. */
+  --tint-hover: rgb(var(--shade) / 0.04);
+  --tint-press: rgb(var(--shade) / 0.08);
+  /* Raised surfaces are lit from above: a slight top-to-bottom fall-off gives them body. */
+  --fill-fall: var(--bg-3);
+  --fill-raised: linear-gradient(
+    var(--bg-raised),
+    color-mix(in srgb, var(--bg-raised) 70%, var(--fill-fall))
+  );
+  --sunken-base: var(--bg-3);
+  --sunken-top: 94%;
+  --sunken-bottom: 98%;
+  --fill-sunken: linear-gradient(
+    color-mix(in srgb, var(--sunken-base) var(--sunken-top), rgb(var(--shade))),
+    color-mix(in srgb, var(--sunken-base) var(--sunken-bottom), rgb(var(--shade)))
+  );
+
+  /* ── Liquid glass (opt-in) ──────────────────────────────────────────── */
+  /* Only for small surfaces floating over content: popovers, a dock, a toolbar.
+     Never for large or scrolling areas; at most two glass layers on screen. */
+  --glass-base: var(--bg-1);
+  --glass-fill: color-mix(in srgb, var(--glass-base) 55%, transparent);
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgb(var(--hilite) / 0.55) 0%,
+    rgb(var(--hilite) / 0.08) 45%,
+    rgb(var(--hilite) / 0) 60%,
+    rgb(var(--hilite) / 0.18) 100%
+  );
+  --glass-edge:
+    inset 0 1px 0 rgb(var(--hilite) / 0.9), inset 0 -1px 0 rgb(var(--hilite) / 0.25),
+    inset 0 0 0 1px rgb(var(--hilite) / 0.45);
+  --glass-shadow: 0 0 0 1px rgb(var(--shade) / 0.06), 0 12px 32px rgb(var(--shade) / 0.14);
+  /* Used instead of the glass when blur is unavailable or reduced transparency is asked for. */
+  --glass-fallback: color-mix(in srgb, var(--glass-base) 96%, transparent);
+
+  /* ── Space (4px steps at 1080p) ─────────────────────────────────────── */
+  --space-1: 0.2857rem;
+  --space-2: 0.5714rem;
+  --space-3: 0.8571rem;
+  --space-4: 1.1429rem;
+  --space-5: 1.7143rem;
+  --space-6: 2.2857rem;
+  --space-7: 3.4286rem;
+
+  --control-sm: 2rem;
+  --control-md: 2.5rem;
+  --control-lg: 2.8571rem;
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --ease: var(--ease-standard);
+  --duration-1: 160ms;
+  --duration-2: 240ms;
+  --duration-3: 360ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-1: #141414;
+  --bg-2: #242322;
+  --bg-3: #363432;
+  --bg-4: #9f4318;
+  --bg-raised: #3a3836;
+
+  --ink-1: #ffffff;
+  --ink-2: #b0b0b0;
+  --ink-3: #8c8c8c;
+
+  --shade: 0 0 0;
+
+  /* Hairlines are light on dark. */
+  --line-1: rgb(var(--hilite) / 0.08);
+  --line-2: rgb(var(--hilite) / 0.14);
+
+  --state-done: #4ade80;
+  --state-failed: #f87171;
+
+  --shadow-inset:
+    inset 0 1px 3px rgb(var(--shade) / 0.7), inset 0 0 0 1px rgb(var(--hilite) / 0.16),
+    inset 0 -1px 0 rgb(var(--hilite) / 0.12);
+  --shadow-1:
+    inset 0 1px 0 rgb(var(--hilite) / 0.1), inset 0 -1px 0 rgb(var(--shade) / 0.3),
+    0 0 0 1px rgb(var(--shade) / 0.5), 0 1px 2px rgb(var(--shade) / 0.5),
+    0 2px 6px rgb(var(--shade) / 0.35);
+  --shadow-2:
+    inset 0 1px 0 rgb(var(--hilite) / 0.09), inset 0 -1px 0 rgb(var(--shade) / 0.3),
+    0 0 0 1px rgb(var(--shade) / 0.5), 0 2px 4px rgb(var(--shade) / 0.4),
+    0 8px 20px rgb(var(--shade) / 0.45);
+  --shadow-3:
+    inset 0 1px 0 rgb(var(--hilite) / 0.1), 0 0 0 1px rgb(var(--shade) / 0.55),
+    0 4px 10px rgb(var(--shade) / 0.45), 0 20px 48px rgb(var(--shade) / 0.6);
+  /* The primary button is light here, so its thickness reads as a soft lower shade. */
+  --sheen: linear-gradient(rgb(var(--shade) / 0), rgb(var(--shade) / 0.06));
+  --tint-hover: rgb(var(--hilite) / 0.05);
+  --tint-press: rgb(var(--hilite) / 0.09);
+  --fill-fall: var(--bg-1);
+  --sunken-base: var(--bg-1);
+  --sunken-top: 50%;
+  --sunken-bottom: 75%;
+
+  --glass-base: var(--bg-2);
+  --glass-fill: color-mix(in srgb, var(--glass-base) 50%, transparent);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgb(var(--hilite) / 0.16) 0%,
+    rgb(var(--hilite) / 0.03) 45%,
+    rgb(var(--hilite) / 0) 60%,
+    rgb(var(--hilite) / 0.06) 100%
+  );
+  --glass-edge:
+    inset 0 1px 0 rgb(var(--hilite) / 0.22), inset 0 -1px 0 rgb(var(--hilite) / 0.05),
+    inset 0 0 0 1px rgb(var(--hilite) / 0.1);
+  --glass-shadow: 0 0 0 1px rgb(var(--shade) / 0.5), 0 12px 32px rgb(var(--shade) / 0.55);
+  --glass-fallback: color-mix(in srgb, var(--glass-base) 97%, transparent);
+}
+
+/* 14px at a 1920px-wide window; 13px at 1280 and below, 16px from 3200. */
+html {
+  font-size: clamp(13px, calc(11px + 0.15625vw), 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-2: var(--duration-1);
+    --duration-3: var(--duration-1);
+  }
+}

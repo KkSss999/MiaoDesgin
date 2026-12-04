@@ -1,0 +1,143 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Segmented } from "@vendlinc/vdc";
+import { useTheme, type ThemeChoice } from "./theme";
+import { foundationDocs } from "./pages/foundations";
+import { componentDocs } from "./pages/components";
+import { Example, PropsTable } from "./pages/Example";
+import type { Doc } from "./pages/types";
+import "./preview.css";
+
+const docs: Doc[] = [...foundationDocs, ...componentDocs];
+const groups = ["Foundations", "Components"] as const;
+
+const themes = [
+  { value: "system", label: "Auto" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+] as const;
+
+function fromHash(): Doc {
+  const id = location.hash.replace(/^#\/?/, "");
+  return docs.find((doc) => doc.id === id) ?? docs[0]!;
+}
+
+/** The VDC book: foundations and components, one page each, picked by the URL hash. */
+export function Preview() {
+  const [theme, setTheme] = useTheme();
+  const [doc, setDoc] = useState<Doc>(fromHash);
+  const [active, setActive] = useState("");
+  const article = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sync = () => setDoc(fromHash());
+    addEventListener("hashchange", sync);
+    return () => removeEventListener("hashchange", sync);
+  }, []);
+
+  const toc = useMemo(
+    () => [
+      ...doc.sections.map((section) => ({ id: section.id, title: section.title })),
+      ...(doc.props ? [{ id: "api", title: "Props" }] : []),
+    ],
+    [doc],
+  );
+
+  useEffect(() => {
+    scrollTo({ top: 0 });
+    setActive(toc[0]?.id ?? "");
+  }, [doc, toc]);
+
+  // The heading nearest the top of the page marks where the reader is.
+  useEffect(() => {
+    const heads = [...(article.current?.querySelectorAll<HTMLElement>("[data-toc]") ?? [])];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((entry) => entry.isIntersecting);
+        if (hit) setActive((hit.target as HTMLElement).dataset.toc ?? "");
+      },
+      { rootMargin: "0px 0px -70% 0px" },
+    );
+    heads.forEach((head) => observer.observe(head));
+    return () => observer.disconnect();
+  }, [doc]);
+
+  return (
+    <div className="bk">
+      <nav className="bk-side" aria-label="Contents">
+        <div className="bk-brand">
+          <span className="vdc-label">VDC</span>
+          <strong>Vendlinc Design Components</strong>
+        </div>
+        <Segmented<ThemeChoice>
+          label="Theme"
+          size="sm"
+          className="bk-theme"
+          options={themes}
+          value={theme}
+          onChange={setTheme}
+        />
+        {groups.map((group) => (
+          <div key={group} className="bk-group">
+            <span className="vdc-label">{group}</span>
+            {docs
+              .filter((entry) => entry.group === group)
+              .map((entry) => (
+                <a
+                  key={entry.id}
+                  href={`#/${entry.id}`}
+                  className="bk-link"
+                  aria-current={entry.id === doc.id ? "page" : undefined}
+                >
+                  {entry.title}
+                </a>
+              ))}
+          </div>
+        ))}
+      </nav>
+
+      <article className="bk-main" ref={article}>
+        <p className="vdc-label">{doc.group}</p>
+        <h1 className="bk-title">{doc.title}</h1>
+        <p className="bk-intro">{doc.intro}</p>
+        {doc.sections.map((section) => (
+          <section key={`${doc.id}-${section.id}`} className="bk-section">
+            <h2 id={`s-${section.id}`} data-toc={section.id}>
+              {section.title}
+            </h2>
+            {section.note ? <p className="bk-note">{section.note}</p> : null}
+            <Example code={section.code} stage={section.stage}>
+              {section.demo}
+            </Example>
+          </section>
+        ))}
+        {doc.props ? (
+          <section className="bk-section">
+            <h2 id="s-api" data-toc="api">
+              Props
+            </h2>
+            <PropsTable rows={doc.props} />
+          </section>
+        ) : null}
+      </article>
+
+      <aside className="bk-toc" aria-label="On this page">
+        <span className="vdc-label">On this page</span>
+        {toc.map((item) => (
+          <a
+            key={item.id}
+            href={`#/${doc.id}`}
+            className="bk-link"
+            aria-current={item.id === active ? "location" : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              document.getElementById(`s-${item.id}`)?.scrollIntoView();
+              setActive(item.id);
+            }}
+          >
+            {item.title}
+          </a>
+        ))}
+      </aside>
+    </div>
+  );
+}

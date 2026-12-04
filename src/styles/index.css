@@ -1,0 +1,36 @@
+/* VDC styles. Import after Tailwind CSS 4 in the consuming app:
+
+     @import "tailwindcss" source(none);
+     @import "@vendlinc/vdc/styles.css";
+     @source "<path to @vendlinc/vdc/src>";
+
+   Source of truth for every value: docs/tokens.md. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+
+/* Colors and spacing as utilities (bg-bg-3, text-ink-2, border-line-1, p-4, ...).
+   `inline` keeps them pointing at the variables, so the dark theme switches them too. */
+@theme inline {
+  --color-*: initial;
+  --color-bg-1: var(--bg-1);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-4: var(--bg-4);
+  --color-bg-5: var(--bg-5);
+  --color-raised: var(--bg-raised);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-on-strong: var(--ink-on-strong);
+  --color-line-1: var(--line-1);
+  --color-line-2: var(--line-2);
+  --color-running: var(--state-running);
+  --color-waiting: var(--state-waiting);
+  --color-done: var(--state-done);
+  --color-failed: var(--state-failed);
+  --color-unknown: var(--state-unknown);
+
+  /* One spacing unit is 4px at 1080p, so p-4 is 16px and gap-6 is 24px. */
+  --spacing: 0.2857rem;
+}

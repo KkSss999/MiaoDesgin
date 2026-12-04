@@ -1,0 +1,220 @@
+/* The book shell: contents on the left, one page in the middle, "on this page" on the right. */
+.bk {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+  gap: var(--space-6);
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.bk-side,
+.bk-toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-6) 0;
+}
+.bk-side {
+  gap: var(--space-2);
+}
+.bk-brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+}
+.bk-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+.bk-group > .vdc-label,
+.bk-toc > .vdc-label {
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-1);
+  color: var(--ink-3);
+}
+
+.bk-theme {
+  display: flex;
+}
+.bk-theme > button {
+  flex: 1;
+}
+
+.bk-link {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-2);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.bk-link:hover {
+  color: var(--ink-1);
+}
+.bk-side .bk-link[aria-current="page"] {
+  background: var(--bg-3);
+  color: var(--ink-1);
+  font-weight: 500;
+}
+.bk-toc .bk-link[aria-current="location"] {
+  color: var(--ink-1);
+  font-weight: 500;
+}
+
+.bk-main {
+  min-width: 0;
+  max-width: 48rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-7) 0 12rem;
+}
+.bk-title {
+  margin-top: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.bk-intro {
+  margin-top: var(--space-3);
+  max-width: 38rem;
+  color: var(--ink-2);
+}
+.bk-section {
+  margin-top: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  scroll-margin-top: var(--space-6);
+}
+.bk-section h2 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  scroll-margin-top: var(--space-6);
+}
+.bk-note {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+}
+
+/* A demo box: the stage on top, the code folded below. */
+.bk-example {
+  border-radius: var(--radius-4);
+  background: var(--bg-1);
+  box-shadow: 0 0 0 1px var(--line-2);
+  overflow: hidden;
+}
+.bk-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  padding: var(--space-6) var(--space-5);
+}
+.bk-stage[data-stage="inset"] {
+  background: var(--bg-2);
+}
+.bk-stage > * {
+  min-width: 0;
+}
+.bk-code {
+  border-top: 1px solid var(--line-1);
+  background: var(--bg-2);
+}
+.bk-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
+  border-bottom: 1px solid var(--line-1);
+}
+.bk-code-bar .vdc-label {
+  color: var(--ink-3);
+}
+.bk-code-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+.bk-code pre {
+  position: relative;
+  margin: 0;
+  max-height: 5.5rem;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--ink-1);
+  white-space: pre;
+}
+/* Folded code fades out instead of being covered by a button. */
+.bk-code:not([data-open]) pre {
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+.bk-code[data-open] pre {
+  max-height: none;
+  overflow-x: auto;
+}
+
+.bk-props {
+  border-radius: var(--radius-3);
+  box-shadow: 0 0 0 1px var(--line-2);
+  overflow: hidden;
+  font-size: var(--text-sm);
+}
+.bk-props-row {
+  display: grid;
+  grid-template-columns: 8rem 12rem 5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line-1);
+}
+.bk-props-row:first-child {
+  border-top: 0;
+}
+.bk-props-row code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+.bk-props-head {
+  background: var(--bg-2);
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 80rem) {
+  .bk {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .bk-toc {
+    display: none;
+  }
+}
+@media (max-width: 52rem) {
+  .bk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .bk-side {
+    position: static;
+    max-height: none;
+    padding-bottom: 0;
+  }
+  .bk-props-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}
