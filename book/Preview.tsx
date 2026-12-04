@@ -85,84 +85,86 @@ export function Preview() {
   }, [doc]);
 
   return (
-    <div className="bk">
-      <Toaster />
-      <nav className="bk-side" aria-label="Contents">
-        <div className="bk-brand">
-          <span className="vdc-label">VDC</span>
-          <strong>Vendlinc Design Components</strong>
-        </div>
-        <Segmented<ThemeChoice>
-          label="Theme"
-          size="sm"
-          className="bk-theme"
-          options={themes}
-          value={theme}
-          onChange={setTheme}
-        />
-        {groups.map((group) => (
-          <div key={group} className="bk-group">
-            <span className="vdc-label">{group}</span>
-            {docs
-              .filter((entry) => entry.group === group)
-              .sort((x, y) => (group === "Foundations" ? 0 : x.title.localeCompare(y.title)))
-              .map((entry) => (
-                <a
-                  key={entry.id}
-                  href={`#/${entry.id}`}
-                  className="bk-link"
-                  aria-current={entry.id === doc.id ? "page" : undefined}
-                >
-                  {entry.title}
-                </a>
-              ))}
+    <>
+      <div className="bk">
+        <nav className="bk-side" aria-label="Contents">
+          <div className="bk-brand">
+            <span className="vdc-label">VDC</span>
+            <strong>Vendlinc Design Components</strong>
           </div>
-        ))}
-      </nav>
+          <Segmented<ThemeChoice>
+            label="Theme"
+            size="sm"
+            className="bk-theme"
+            options={themes}
+            value={theme}
+            onChange={setTheme}
+          />
+          {groups.map((group) => (
+            <div key={group} className="bk-group">
+              <span className="vdc-label">{group}</span>
+              {docs
+                .filter((entry) => entry.group === group)
+                .sort((x, y) => (group === "Foundations" ? 0 : x.title.localeCompare(y.title)))
+                .map((entry) => (
+                  <a
+                    key={entry.id}
+                    href={`#/${entry.id}`}
+                    className="bk-link"
+                    aria-current={entry.id === doc.id ? "page" : undefined}
+                  >
+                    {entry.title}
+                  </a>
+                ))}
+            </div>
+          ))}
+        </nav>
 
-      <article className="bk-main" ref={article}>
-        <p className="vdc-label">{doc.group}</p>
-        <h1 className="bk-title">{doc.title}</h1>
-        <p className="bk-intro">{doc.intro}</p>
-        {doc.sections.map((section) => (
-          <section key={`${doc.id}-${section.id}`} className="bk-section">
-            <h2 id={`s-${section.id}`} data-toc={section.id}>
-              {section.title}
-            </h2>
-            {section.note ? <p className="bk-note">{section.note}</p> : null}
-            <Example code={section.code} stage={section.stage}>
-              {section.demo}
-            </Example>
-          </section>
-        ))}
-        {doc.props ? (
-          <section className="bk-section">
-            <h2 id="s-api" data-toc="api">
-              Props
-            </h2>
-            <PropsTable rows={doc.props} />
-          </section>
-        ) : null}
-      </article>
+        <article className="bk-main" ref={article}>
+          <p className="vdc-label">{doc.group}</p>
+          <h1 className="bk-title">{doc.title}</h1>
+          <p className="bk-intro">{doc.intro}</p>
+          {doc.sections.map((section) => (
+            <section key={`${doc.id}-${section.id}`} className="bk-section">
+              <h2 id={`s-${section.id}`} data-toc={section.id}>
+                {section.title}
+              </h2>
+              {section.note ? <p className="bk-note">{section.note}</p> : null}
+              <Example code={section.code} stage={section.stage}>
+                {section.demo}
+              </Example>
+            </section>
+          ))}
+          {doc.props ? (
+            <section className="bk-section">
+              <h2 id="s-api" data-toc="api">
+                Props
+              </h2>
+              <PropsTable rows={doc.props} />
+            </section>
+          ) : null}
+        </article>
 
-      <aside className="bk-toc" aria-label="On this page">
-        <span className="vdc-label">On this page</span>
-        {toc.map((item) => (
-          <a
-            key={item.id}
-            href={`#/${doc.id}`}
-            className="bk-link"
-            aria-current={item.id === active ? "location" : undefined}
-            onClick={(event) => {
-              event.preventDefault();
-              document.getElementById(`s-${item.id}`)?.scrollIntoView();
-              setActive(item.id);
-            }}
-          >
-            {item.title}
-          </a>
-        ))}
-      </aside>
-    </div>
+        <aside className="bk-toc" aria-label="On this page">
+          <span className="vdc-label">On this page</span>
+          {toc.map((item) => (
+            <a
+              key={item.id}
+              href={`#/${doc.id}`}
+              className="bk-link"
+              aria-current={item.id === active ? "location" : undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById(`s-${item.id}`)?.scrollIntoView();
+                setActive(item.id);
+              }}
+            >
+              {item.title}
+            </a>
+          ))}
+        </aside>
+      </div>
+      <Toaster />
+    </>
   );
 }
