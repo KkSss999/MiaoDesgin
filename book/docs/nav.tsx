@@ -1062,7 +1062,7 @@ export const navDocs: Doc[] = [
   },
   {
     id: "collapsible",
-    group: GROUP,
+    group: "Misc",
     title: "Collapsible",
     intro: "An area that expands and collapses from a trigger.",
     sections: [
@@ -1089,7 +1089,7 @@ export const navDocs: Doc[] = [
   },
   {
     id: "pagination",
-    group: GROUP,
+    group: "Misc",
     title: "Pagination",
     intro:
       "Page links with previous and next. The current page is a raised key; mark it with isActive.",
@@ -1133,7 +1133,7 @@ export const navDocs: Doc[] = [
   },
   {
     id: "direction",
-    group: GROUP,
+    group: "Misc",
     title: "Direction",
     intro:
       "DirectionProvider sets the reading direction for Radix parts, so arrow keys and placement follow RTL. Also set `dir` on the container so layout and VDC's logical properties flip.",

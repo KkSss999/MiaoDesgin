@@ -664,7 +664,7 @@ export const formsADocs: Doc[] = [
   },
   {
     id: "toggle",
-    group: GROUP,
+    group: "Misc",
     title: "Toggle",
     intro:
       "A two-state key. Pressed on, it stays sunk into the surface. Icon-only toggles need an aria-label.",
@@ -724,7 +724,7 @@ export const formsADocs: Doc[] = [
   },
   {
     id: "toggle-group",
-    group: GROUP,
+    group: "Misc",
     title: "Toggle Group",
     intro:
       'A row of toggles. type="single" picks one, type="multiple" picks any. Tab enters the group and arrow keys move between items.',

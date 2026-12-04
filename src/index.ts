@@ -25,3 +25,8 @@ export {
   PopoverTrigger,
 } from "./components/Popover";
 export type { PopoverContentProps } from "./components/Popover";
+export * from "./components/ai-chat-a";
+export * from "./components/ai-chat-b";
+export * from "./components/ai-code";
+export * from "./components/ai-voice";
+export * from "./components/ai-workflow";

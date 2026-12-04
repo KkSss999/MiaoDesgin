@@ -9,6 +9,13 @@ import { navDocs } from "./docs/nav";
 import { overlayDocs } from "./docs/overlay";
 import { feedbackDocs } from "./docs/feedback";
 import { displayDocs } from "./docs/display";
+import { miscDocs } from "./docs/misc";
+import { formsDocs } from "./docs/forms";
+import { aiChatADocs } from "./docs/ai-chat-a";
+import { aiChatBDocs } from "./docs/ai-chat-b";
+import { aiCodeDocs } from "./docs/ai-code";
+import { aiVoiceDocs } from "./docs/ai-voice";
+import { aiWorkflowDocs } from "./docs/ai-workflow";
 import { Example, PropsTable } from "./pages/Example";
 import type { Doc } from "./pages/types";
 import "./preview.css";
@@ -22,6 +29,13 @@ const docs: Doc[] = [
   ...overlayDocs,
   ...feedbackDocs,
   ...displayDocs,
+  ...miscDocs,
+  ...formsDocs,
+  ...aiChatADocs,
+  ...aiChatBDocs,
+  ...aiCodeDocs,
+  ...aiVoiceDocs,
+  ...aiWorkflowDocs,
 ];
 const groups = [
   "Foundations",
@@ -31,6 +45,12 @@ const groups = [
   "Feedback & Status",
   "Display & Media",
   "Misc",
+  "Forms",
+  "AI Elements: Chat",
+  "AI Elements: Reasoning & Agents",
+  "AI Elements: Code",
+  "AI Elements: Voice",
+  "AI Elements: Workflow",
 ] as const;
 
 const themes = [

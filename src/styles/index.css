@@ -14,6 +14,11 @@
 @import "./components/overlay.css";
 @import "./components/feedback.css";
 @import "./components/display.css";
+@import "./components/ai-chat-a.css";
+@import "./components/ai-chat-b.css";
+@import "./components/ai-code.css";
+@import "./components/ai-voice.css";
+@import "./components/ai-workflow.css";
 
 /* Colors and spacing as utilities (bg-bg-3, text-ink-2, border-line-1, p-4, ...).
    `inline` keeps them pointing at the variables, so the dark theme switches them too. */
