@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Segmented } from "@vendlinc/vdc";
+import { Segmented, Toaster } from "@vendlinc/vdc";
 import { useTheme, type ThemeChoice } from "./theme";
 import { foundationDocs } from "./pages/foundations";
 import { coreDocs } from "./docs/core";
@@ -86,6 +86,7 @@ export function Preview() {
 
   return (
     <div className="bk">
+      <Toaster />
       <nav className="bk-side" aria-label="Contents">
         <div className="bk-brand">
           <span className="vdc-label">VDC</span>

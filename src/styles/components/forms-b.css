@@ -1,0 +1,497 @@
+/* forms-b: Select, Combobox, Command, Calendar, Date Picker. No motion. */
+
+@layer components {
+  /* ── Select trigger (also the Combobox trigger) ─────────────────────── */
+  .vdc-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    width: 100%;
+    min-width: 8rem;
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-2);
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-md);
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .vdc-select-trigger[data-size="sm"] {
+    height: var(--control-sm);
+    font-size: var(--text-sm);
+  }
+  .vdc-select-trigger[data-size="lg"] {
+    height: var(--control-lg);
+  }
+  .vdc-select-trigger > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vdc-select-trigger > svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+    flex: none;
+    color: var(--ink-3);
+  }
+  .vdc-select-trigger[data-placeholder],
+  .vdc-select-trigger[data-placeholder] > span {
+    color: var(--ink-3);
+  }
+  .vdc-select-trigger:hover:not(:disabled):not([data-disabled]) {
+    background: linear-gradient(var(--tint-hover), var(--tint-hover)), var(--fill-sunken);
+  }
+  .vdc-select-trigger[data-state="open"] {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px var(--line-focus);
+  }
+  .vdc-select-trigger:disabled,
+  .vdc-select-trigger[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ── Select list ────────────────────────────────────────────────────── */
+  .vdc-select-content {
+    z-index: 50;
+    min-width: var(--radix-select-trigger-width);
+    max-height: min(var(--radix-select-content-available-height), 22rem);
+    overflow: hidden;
+    border-radius: var(--radius-3);
+    color: var(--ink-1);
+    font-size: var(--text-md);
+  }
+  .vdc-select-viewport {
+    padding: var(--space-1);
+  }
+  .vdc-select-scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.7143rem;
+    color: var(--ink-3);
+  }
+  .vdc-select-scroll > svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+  }
+  .vdc-select-label {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .vdc-select-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-sm);
+    padding: 0 var(--space-3);
+    padding-inline-end: calc(var(--space-3) + 1.1429rem + var(--space-2));
+    border-radius: var(--radius-2);
+    color: var(--ink-1);
+    font-size: var(--text-md);
+    outline: none;
+    user-select: none;
+    cursor: pointer;
+  }
+  .vdc-select-item[data-highlighted] {
+    background: var(--tint-hover);
+  }
+  .vdc-select-item[data-state="checked"] {
+    background: var(--bg-3);
+  }
+  .vdc-select-item[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .vdc-select-indicator {
+    position: absolute;
+    inset-inline-end: var(--space-3);
+    display: inline-flex;
+    color: var(--ink-1);
+  }
+  .vdc-select-indicator > svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+  }
+  .vdc-select-separator {
+    height: 1px;
+    margin: var(--space-1) calc(var(--space-1) * -1);
+    background: var(--line-1);
+  }
+
+  /* ── Command ────────────────────────────────────────────────────────── */
+  .vdc-command {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    color: var(--ink-1);
+    font-size: var(--text-md);
+  }
+  .vdc-command-input-wrap,
+  .vdc-command-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--line-1);
+  }
+  .vdc-command-input-wrap > svg,
+  .vdc-command-search > svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+    flex: none;
+    color: var(--ink-3);
+  }
+  .vdc-command-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+  .vdc-command-input::placeholder {
+    color: var(--ink-3);
+  }
+  .vdc-command-input:disabled {
+    opacity: 0.45;
+  }
+  .vdc-command-list {
+    max-height: 18rem;
+    padding: var(--space-1);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .vdc-command-empty {
+    padding: var(--space-4) var(--space-3);
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+  .vdc-command-group [cmdk-group-heading] {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .vdc-command-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-sm);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-2);
+    color: var(--ink-1);
+    user-select: none;
+    cursor: pointer;
+  }
+  .vdc-command-item > svg {
+    width: 1.1429rem;
+    height: 1.1429rem;
+    flex: none;
+    color: var(--ink-2);
+  }
+  .vdc-command-item[data-selected="true"] {
+    background: var(--bg-3);
+  }
+  .vdc-command-item[data-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .vdc-command-separator {
+    height: 1px;
+    margin: var(--space-1) calc(var(--space-1) * -1);
+    background: var(--line-1);
+  }
+  .vdc-command-shortcut {
+    margin-inline-start: auto;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+  }
+  .vdc-command-item > .vdc-command-check {
+    width: 1.1429rem;
+    height: 1.1429rem;
+    margin-inline-start: auto;
+    flex: none;
+    color: var(--ink-1);
+    visibility: hidden;
+  }
+  .vdc-command-item > .vdc-command-check[data-checked] {
+    visibility: visible;
+  }
+
+  /* A Command standing alone on the page sits on a raised surface. */
+  .vdc-command.vdc-solid-3 {
+    border-radius: var(--radius-3);
+  }
+
+  /* ── Combobox ───────────────────────────────────────────────────────── */
+  .vdc-combobox-content {
+    width: var(--radix-popover-trigger-width);
+    min-width: 12rem;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .vdc-button.vdc-combobox-trigger[data-variant] {
+    justify-content: space-between;
+    width: 100%;
+    min-width: 8rem;
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+    font-weight: 400;
+    transform: none;
+  }
+  .vdc-button.vdc-combobox-trigger[data-variant]:hover:not(:disabled) {
+    background: linear-gradient(var(--tint-hover), var(--tint-hover)), var(--fill-sunken);
+  }
+  .vdc-button.vdc-combobox-trigger[aria-expanded="true"] {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px var(--line-focus);
+  }
+  .vdc-combobox-trigger > svg:last-child {
+    color: var(--ink-3);
+  }
+  .vdc-combobox-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vdc-combobox-value[data-placeholder] {
+    color: var(--ink-3);
+  }
+
+  /* ── Calendar ───────────────────────────────────────────────────────── */
+  .vdc-calendar {
+    display: inline-block;
+    padding: var(--space-3);
+    color: var(--ink-1);
+    font-size: var(--text-sm);
+  }
+  .vdc-calendar-months {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .vdc-calendar-month {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .vdc-calendar-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--control-sm);
+  }
+  .vdc-calendar-caption-label {
+    font-size: var(--text-md);
+    font-weight: 600;
+  }
+  .vdc-calendar-nav {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--control-sm);
+    pointer-events: none;
+  }
+  .vdc-calendar-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--ink-2);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .vdc-calendar-nav-button:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--tint-hover);
+    color: var(--ink-1);
+  }
+  .vdc-calendar-nav-button:active:not(:disabled) {
+    background: var(--tint-press);
+  }
+  .vdc-calendar-nav-button:disabled,
+  .vdc-calendar-nav-button[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .vdc-calendar-chevron {
+    width: 1.1429rem;
+    height: 1.1429rem;
+  }
+  .vdc-calendar-dropdowns {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .vdc-calendar-dropdown-root {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: var(--control-sm);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-2);
+    background: var(--fill-sunken);
+    box-shadow: var(--shadow-inset);
+  }
+  .vdc-calendar-dropdown-root:focus-within {
+    box-shadow:
+      var(--shadow-inset),
+      0 0 0 2px var(--line-focus);
+  }
+  .vdc-calendar-dropdown-root .vdc-calendar-caption-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  .vdc-calendar-dropdown {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .vdc-calendar-grid {
+    border-collapse: collapse;
+  }
+  .vdc-calendar-weekday {
+    width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .vdc-calendar-week-number {
+    width: var(--control-sm);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+  .vdc-calendar-day {
+    width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0;
+    text-align: center;
+  }
+  .vdc-calendar-day-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--ink-1);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .vdc-calendar-day-button:hover {
+    background: var(--tint-hover);
+  }
+  .vdc-calendar-today .vdc-calendar-day-button {
+    background: var(--bg-3);
+  }
+  .vdc-calendar-outside .vdc-calendar-day-button {
+    color: var(--ink-3);
+  }
+  /* Selected days use the solid ink key of the primary button. */
+  .vdc-calendar-selected .vdc-calendar-day-button {
+    background: var(--sheen), var(--ink-1);
+    color: var(--ink-on-strong);
+    box-shadow: var(--shadow-1);
+  }
+  .vdc-calendar-selected .vdc-calendar-day-button:hover {
+    background: var(--sheen), var(--ink-1);
+  }
+  .vdc-calendar-range-middle .vdc-calendar-day-button {
+    border-radius: 0;
+    background: var(--bg-3);
+    color: var(--ink-1);
+    box-shadow: none;
+  }
+  .vdc-calendar-range-start .vdc-calendar-day-button {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .vdc-calendar-range-end .vdc-calendar-day-button {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .vdc-calendar-disabled .vdc-calendar-day-button {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .vdc-calendar-disabled .vdc-calendar-day-button:hover {
+    background: transparent;
+  }
+  .vdc-calendar-hidden {
+    visibility: hidden;
+  }
+  .vdc-calendar-footer {
+    margin-top: var(--space-2);
+    color: var(--ink-2);
+    text-align: center;
+  }
+
+  /* A Calendar standing alone on the page is a raised card. */
+  .vdc-calendar.vdc-solid-2 {
+    border-radius: var(--radius-3);
+  }
+
+  /* ── Date Picker ────────────────────────────────────────────────────── */
+  .vdc-date-picker-trigger {
+    justify-content: flex-start;
+    min-width: 12rem;
+  }
+  .vdc-date-picker-trigger [data-placeholder] {
+    color: var(--ink-3);
+  }
+  .vdc-date-picker-content {
+    width: auto;
+    padding: 0;
+  }
+}
