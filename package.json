@@ -22,19 +22,31 @@
     "format:check": "oxfmt --check",
     "check": "bun run typecheck && bun run lint && bun run format:check"
   },
+  "dependencies": {
+    "@tanstack/react-table": "^9.3.1",
+    "cmdk": "^1.1.1",
+    "embla-carousel-react": "^8.6.0",
+    "input-otp": "^1.5.0",
+    "lucide-react": "^1.87.0",
+    "radix-ui": "^1.8.1",
+    "react-day-picker": "^10.0.2",
+    "react-resizable-panels": "^4.27.0",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "vaul": "^1.1.2"
+  },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "lucide-react": "^1.87.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
+    "typescript": "~5.7.3",
     "vite": "^8.4.1"
   },
   "peerDependencies": {

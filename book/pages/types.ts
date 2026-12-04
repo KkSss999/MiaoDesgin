@@ -15,7 +15,8 @@ export type DocSection = {
 
 export type Doc = {
   id: string;
-  group: "Foundations" | "Components";
+  /** The sidebar section. Order is set in `book/Preview.tsx`. */
+  group: string;
   title: string;
   intro: string;
   sections: DocSection[];

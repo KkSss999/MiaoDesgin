@@ -2,13 +2,36 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Segmented } from "@vendlinc/vdc";
 import { useTheme, type ThemeChoice } from "./theme";
 import { foundationDocs } from "./pages/foundations";
-import { componentDocs } from "./pages/components";
+import { coreDocs } from "./docs/core";
+import { formsADocs } from "./docs/forms-a";
+import { formsBDocs } from "./docs/forms-b";
+import { navDocs } from "./docs/nav";
+import { overlayDocs } from "./docs/overlay";
+import { feedbackDocs } from "./docs/feedback";
+import { displayDocs } from "./docs/display";
 import { Example, PropsTable } from "./pages/Example";
 import type { Doc } from "./pages/types";
 import "./preview.css";
 
-const docs: Doc[] = [...foundationDocs, ...componentDocs];
-const groups = ["Foundations", "Components"] as const;
+const docs: Doc[] = [
+  ...foundationDocs,
+  ...coreDocs,
+  ...formsADocs,
+  ...formsBDocs,
+  ...navDocs,
+  ...overlayDocs,
+  ...feedbackDocs,
+  ...displayDocs,
+];
+const groups = [
+  "Foundations",
+  "Form & Input",
+  "Layout & Navigation",
+  "Overlays & Dialogs",
+  "Feedback & Status",
+  "Display & Media",
+  "Misc",
+] as const;
 
 const themes = [
   { value: "system", label: "Auto" },
@@ -81,6 +104,7 @@ export function Preview() {
             <span className="vdc-label">{group}</span>
             {docs
               .filter((entry) => entry.group === group)
+              .sort((x, y) => (group === "Foundations" ? 0 : x.title.localeCompare(y.title)))
               .map((entry) => (
                 <a
                   key={entry.id}

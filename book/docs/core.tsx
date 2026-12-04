@@ -13,7 +13,7 @@ import {
   Status,
   Switch,
 } from "@vendlinc/vdc";
-import type { Doc } from "./types";
+import type { Doc } from "../pages/types";
 
 function Row({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-center justify-center gap-3">{children}</div>;
@@ -50,10 +50,10 @@ function SwitchDemo() {
   );
 }
 
-export const componentDocs: Doc[] = [
+export const coreDocs: Doc[] = [
   {
     id: "button",
-    group: "Components",
+    group: "Form & Input",
     title: "Button",
     intro:
       "Put one primary button in a view. A pressed button sinks into the surface. For icon-only actions use IconButton and give it a name.",
@@ -153,7 +153,7 @@ export const componentDocs: Doc[] = [
   },
   {
     id: "input",
-    group: "Components",
+    group: "Form & Input",
     title: "Input",
     intro: "A sunken text field. The orange focus ring sits on the field when it has focus.",
     sections: [
@@ -206,7 +206,7 @@ export const componentDocs: Doc[] = [
   },
   {
     id: "segmented",
-    group: "Components",
+    group: "Form & Input",
     title: "Segmented",
     intro: "Pick one of a few options. Tab enters the group, arrow keys move and select.",
     sections: [
@@ -241,7 +241,7 @@ export const componentDocs: Doc[] = [
   },
   {
     id: "switch",
-    group: "Components",
+    group: "Form & Input",
     title: "Switch",
     intro:
       "An on/off setting that takes effect at once. The track turns orange when on. That is a graphic, not text.",
@@ -266,7 +266,7 @@ export const componentDocs: Doc[] = [
   },
   {
     id: "status",
-    group: "Components",
+    group: "Feedback & Status",
     title: "Status",
     intro:
       "A dot plus words. The words always stay. Running is an orange dot with ink text, because orange never carries text.",
@@ -298,7 +298,7 @@ export const componentDocs: Doc[] = [
   },
   {
     id: "card",
-    group: "Components",
+    group: "Display & Media",
     title: "Card",
     intro:
       "Three raised levels. Use CardButton when the whole card is clickable. Glass is only for floating surfaces.",

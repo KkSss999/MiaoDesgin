@@ -7,7 +7,13 @@
    Source of truth for every value: docs/tokens.md. */
 @import "./tokens.css";
 @import "./base.css";
-@import "./components.css";
+@import "./components/core.css";
+@import "./components/forms-a.css";
+@import "./components/forms-b.css";
+@import "./components/nav.css";
+@import "./components/overlay.css";
+@import "./components/feedback.css";
+@import "./components/display.css";
 
 /* Colors and spacing as utilities (bg-bg-3, text-ink-2, border-line-1, p-4, ...).
    `inline` keeps them pointing at the variables, so the dark theme switches them too. */
