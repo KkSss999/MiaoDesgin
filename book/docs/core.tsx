@@ -12,7 +12,7 @@ import {
   Segmented,
   Status,
   Switch,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 function Row({ children }: { children: ReactNode }) {
@@ -71,7 +71,7 @@ export const coreDocs: Doc[] = [
             <Button variant="ghost">Cancel</Button>
           </Row>
         ),
-        code: `import { Button } from "@vendlinc/vdc";
+        code: `import { Button } from "miaodesgin";
 
 <Button variant="primary" icon={<Sparkles />}>Start creating</Button>
 <Button icon={<Plus />}>New routine</Button>
@@ -170,7 +170,7 @@ export const coreDocs: Doc[] = [
             <Input placeholder="No icon" aria-label="No icon" />
           </div>
         ),
-        code: `import { Input } from "@vendlinc/vdc";
+        code: `import { Input } from "miaodesgin";
 
 <Input icon={<Search />} placeholder="Search routines" aria-label="Search routines" />`,
       },
@@ -219,7 +219,7 @@ export const coreDocs: Doc[] = [
             <SegmentedDemo size="sm" />
           </Row>
         ),
-        code: `import { Segmented } from "@vendlinc/vdc";
+        code: `import { Segmented } from "miaodesgin";
 
 <Segmented
   label="Range"
@@ -250,7 +250,7 @@ export const coreDocs: Doc[] = [
         id: "basic",
         title: "Basic",
         demo: <SwitchDemo />,
-        code: `import { Switch } from "@vendlinc/vdc";
+        code: `import { Switch } from "miaodesgin";
 
 <Switch checked={notify} onChange={setNotify}>Notify when done</Switch>`,
       },
@@ -283,7 +283,7 @@ export const coreDocs: Doc[] = [
             <Status kind="unknown">Result unconfirmed</Status>
           </Row>
         ),
-        code: `import { Status } from "@vendlinc/vdc";
+        code: `import { Status } from "miaodesgin";
 
 <Status kind="running">Miao is working</Status>`,
       },
@@ -333,7 +333,7 @@ export const coreDocs: Doc[] = [
             </Card>
           </div>
         ),
-        code: `import { Card, CardButton, CardTitle, CardBody, CardMeta } from "@vendlinc/vdc";
+        code: `import { Card, CardButton, CardTitle, CardBody, CardMeta } from "miaodesgin";
 
 <CardButton onClick={open}>
   <CardTitle>Competitor price check</CardTitle>

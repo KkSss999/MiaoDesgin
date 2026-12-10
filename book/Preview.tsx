@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Segmented, Toaster } from "@vendlinc/vdc";
+import { Input, Segmented, Toaster } from "miaodesgin";
 import { useTheme, type ThemeChoice } from "./theme";
 import { foundationDocs } from "./pages/foundations";
 import { coreDocs } from "./docs/core";
@@ -69,7 +69,25 @@ export function Preview() {
   const [theme, setTheme] = useTheme();
   const [doc, setDoc] = useState<Doc>(fromHash);
   const [active, setActive] = useState("");
+  const [search, setSearch] = useState("");
   const article = useRef<HTMLElement>(null);
+
+  const filteredGroups = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    return groups.flatMap((group) => {
+      const entries = docs
+        .filter(
+          (entry) =>
+            entry.group === group &&
+            (!query ||
+              [entry.title, entry.id, entry.group].some((value) =>
+                value.toLocaleLowerCase().includes(query),
+              )),
+        )
+        .sort((x, y) => (group === "Foundations" ? 0 : x.title.localeCompare(y.title)));
+      return entries.length ? [{ group, entries }] : [];
+    });
+  }, [search]);
 
   useEffect(() => {
     const sync = () => setDoc(fromHash());
@@ -109,8 +127,8 @@ export function Preview() {
       <div className="bk">
         <nav className="bk-side" aria-label="Contents">
           <div className="bk-brand">
-            <span className="vdc-label">VDC</span>
-            <strong>Vendlinc Design Components</strong>
+            <span className="vdc-label">MiaoDesgin</span>
+            <strong>MiaoDesgin</strong>
           </div>
           <Segmented<ThemeChoice>
             label="Theme"
@@ -120,22 +138,32 @@ export function Preview() {
             value={theme}
             onChange={setTheme}
           />
-          {groups.map((group) => (
+          <Input
+            type="search"
+            className="bk-search"
+            aria-label="Find a component"
+            placeholder="Find a component"
+            value={search}
+            onChange={(event) => setSearch(event.currentTarget.value)}
+          />
+          {filteredGroups.length === 0 ? (
+            <p className="bk-search-empty" role="status">
+              No components found.
+            </p>
+          ) : null}
+          {filteredGroups.map(({ group, entries }) => (
             <div key={group} className="bk-group">
               <span className="vdc-label">{group}</span>
-              {docs
-                .filter((entry) => entry.group === group)
-                .sort((x, y) => (group === "Foundations" ? 0 : x.title.localeCompare(y.title)))
-                .map((entry) => (
-                  <a
-                    key={entry.id}
-                    href={`#/${entry.id}`}
-                    className="bk-link"
-                    aria-current={entry.id === doc.id ? "page" : undefined}
-                  >
-                    {entry.title}
-                  </a>
-                ))}
+              {entries.map((entry) => (
+                <a
+                  key={entry.id}
+                  href={`#/${entry.id}`}
+                  className="bk-link"
+                  aria-current={entry.id === doc.id ? "page" : undefined}
+                >
+                  {entry.title}
+                </a>
+              ))}
             </div>
           ))}
         </nav>

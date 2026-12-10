@@ -30,7 +30,7 @@ import {
   SelectValue,
   Switch,
   Textarea,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 import {
   FormDemo,
@@ -260,7 +260,7 @@ import {
   Button, Checkbox, DatePicker, Field, FieldContent, FieldDescription, FieldError,
   FieldGroup, FieldLabel, FieldLegend, FieldSet, Input, RadioGroup, RadioGroupItem,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Textarea,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -696,7 +696,7 @@ import {
   Button, Checkbox, DatePicker, Field, FieldContent, FieldDescription, FieldError,
   FieldGroup, FieldLabel, FieldLegend, FieldSet, Input, RadioGroup, RadioGroupItem,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Textarea,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -1129,7 +1129,7 @@ import {
   Button, Checkbox, DatePicker, Field, FieldContent, FieldDescription, FieldError,
   FieldGroup, FieldLabel, FieldLegend, FieldSet, Input, RadioGroup, RadioGroupItem,
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Textarea,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 const schema = v.object({
   name: v.pipe(v.string(), v.minLength(2, "Name must be at least 2 characters.")),

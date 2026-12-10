@@ -127,6 +127,7 @@
     position: relative;
     z-index: 10;
     display: flex;
+    block-size: max-content;
     max-width: max-content;
     flex: 1;
     align-items: center;
@@ -188,11 +189,22 @@
   .vdc-navmenu-trigger[data-state="open"] .vdc-navmenu-chevron {
     transform: rotate(180deg);
   }
+  .vdc-navmenu-trigger[data-state="open"]::after {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    block-size: var(--space-2);
+    content: "";
+  }
   .vdc-navmenu-content {
     position: absolute;
     top: 0;
     inset-inline-start: 0;
     padding: var(--space-2);
+  }
+  .vdc-navmenu-item > .vdc-navmenu-content {
+    top: 100%;
+    margin-block-start: var(--space-2);
   }
   .vdc-navmenu-viewport-wrap {
     position: absolute;
@@ -202,6 +214,7 @@
     display: flex;
     justify-content: center;
     width: 100%;
+    pointer-events: none;
   }
   .vdc-navmenu-viewport {
     position: relative;
@@ -209,6 +222,7 @@
     height: var(--radix-navigation-menu-viewport-height);
     margin-top: var(--space-2);
     overflow: hidden;
+    pointer-events: auto;
     border-radius: var(--radius-3);
     color: var(--ink-1);
   }

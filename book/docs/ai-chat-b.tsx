@@ -83,8 +83,8 @@ import {
   ToolHeader,
   ToolInput,
   ToolOutput,
-} from "@vendlinc/vdc";
-import type { ToolState } from "@vendlinc/vdc";
+} from "miaodesgin";
+import type { ToolState } from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const GROUP = "AI Elements: Reasoning & Agents";

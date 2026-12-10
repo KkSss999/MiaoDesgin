@@ -76,8 +76,8 @@ import {
   TypographyMuted,
   TypographyP,
   TypographySmall,
-} from "@vendlinc/vdc";
-import type { ChartConfig } from "@vendlinc/vdc";
+} from "miaodesgin";
+import type { ChartConfig } from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const group = "Display & Media";
@@ -602,7 +602,7 @@ export const displayDocs: Doc[] = [
         code: `import {
   Table, TableBody, TableCaption, TableCell, TableFooter,
   TableHead, TableHeader, TableRow,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Table>
   <TableCaption>Recent invoices.</TableCaption>
@@ -712,7 +712,7 @@ const table = useTable({
 import {
   ChartContainer, ChartLegend, ChartLegendContent,
   ChartTooltip, ChartTooltipContent, type ChartConfig,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 const config = {
   desktop: { label: "Desktop" },
@@ -782,7 +782,7 @@ const config = {
         demo: <CarouselDemo />,
         code: `import {
   Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Carousel>
   <CarouselContent>
@@ -840,7 +840,7 @@ const config = {
         id: "default",
         title: "Default",
         demo: <AspectRatioDemo />,
-        code: `import { AspectRatio } from "@vendlinc/vdc";
+        code: `import { AspectRatio } from "miaodesgin";
 
 <AspectRatio ratio={16 / 9}>
   <img src="…" alt="…" />
@@ -860,7 +860,7 @@ const config = {
         id: "components",
         title: "Components",
         demo: <TypographyDemo />,
-        code: `import { TypographyH1, TypographyP, TypographyLead, TypographyMuted } from "@vendlinc/vdc";
+        code: `import { TypographyH1, TypographyP, TypographyLead, TypographyMuted } from "miaodesgin";
 
 <TypographyH1>Title</TypographyH1>
 <TypographyLead>Intro</TypographyLead>
@@ -898,7 +898,7 @@ const config = {
         title: "Variants",
         note: "Set `asChild` to render a link or button as the item.",
         demo: <ItemDemo />,
-        code: `import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@vendlinc/vdc";
+        code: `import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "miaodesgin";
 
 <Item variant="outline">
   <ItemMedia variant="icon"><ShieldCheck /></ItemMedia>

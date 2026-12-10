@@ -41,8 +41,8 @@ import {
   VoiceSelectorSeparator,
   VoiceSelectorShortcut,
   VoiceSelectorTrigger,
-} from "@vendlinc/vdc";
-import type { AudioDevice, PersonaState, PersonaVariant } from "@vendlinc/vdc";
+} from "miaodesgin";
+import type { AudioDevice, PersonaState, PersonaVariant } from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 /** Builds a three second two-note WAV in memory so the player has something to play. */
@@ -440,7 +440,7 @@ export const aiVoiceDocs: Doc[] = [
   AudioPlayerSeekBackwardButton, AudioPlayerSeekForwardButton, AudioPlayerTimeDisplay,
   AudioPlayerTimeRange, AudioPlayerDurationDisplay, AudioPlayerMuteButton,
   AudioPlayerVolumeRange,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <AudioPlayer>
   <AudioPlayerElement data={{ base64, mediaType: "audio/wav" }} />
@@ -516,7 +516,7 @@ export const aiVoiceDocs: Doc[] = [
         code: `import {
   MicSelector, MicSelectorTrigger, MicSelectorContent, MicSelectorInput,
   MicSelectorList, MicSelectorEmpty, MicSelectorItem, MicSelectorLabel,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <MicSelector value={value} onValueChange={setValue}>
   <MicSelectorTrigger />
@@ -596,7 +596,7 @@ export const aiVoiceDocs: Doc[] = [
         id: "states",
         title: "States",
         demo: <PersonaStatesDemo />,
-        code: `import { Persona } from "@vendlinc/vdc";
+        code: `import { Persona } from "miaodesgin";
 
 <Persona state="listening" />`,
       },
@@ -640,7 +640,7 @@ export const aiVoiceDocs: Doc[] = [
         id: "basic",
         title: "Dictation",
         demo: <SpeechInputDemo />,
-        code: `import { SpeechInput } from "@vendlinc/vdc";
+        code: `import { SpeechInput } from "miaodesgin";
 
 <SpeechInput
   lang="en-US"
@@ -684,7 +684,7 @@ export const aiVoiceDocs: Doc[] = [
         id: "seek",
         title: "Click to seek",
         demo: <TranscriptionDemo />,
-        code: `import { Transcription, TranscriptionSegment } from "@vendlinc/vdc";
+        code: `import { Transcription, TranscriptionSegment } from "miaodesgin";
 
 <Transcription segments={segments} currentTime={time} onSeek={setTime}>
   {(segment, index) => (
@@ -744,7 +744,7 @@ export const aiVoiceDocs: Doc[] = [
   VoiceSelectorList, VoiceSelectorEmpty, VoiceSelectorGroup, VoiceSelectorItem,
   VoiceSelectorName, VoiceSelectorDescription, VoiceSelectorAttributes,
   VoiceSelectorAccent, VoiceSelectorGender, VoiceSelectorBullet, VoiceSelectorAge,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <VoiceSelector value={voice} onValueChange={setVoice}>
   <VoiceSelectorTrigger asChild><Button>Choose a voice</Button></VoiceSelectorTrigger>

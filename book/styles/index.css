@@ -1,6 +1,6 @@
 /* Same stack as the desktop renderer: Tailwind CSS 4 on CSS variables.
    Utilities are generated only from the book pages and the VDC sources. */
 @import "tailwindcss" source(none);
-@import "@vendlinc/vdc/styles.css";
+@import "miaodesgin/styles.css";
 @source "../";
 @source "../../src";

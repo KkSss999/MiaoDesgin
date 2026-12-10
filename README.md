@@ -1,8 +1,8 @@
-# VDC
+# MiaoDesgin
 
-Vendlinc Design Components: design tokens, solid and glass materials, and React components.
+MiaoDesgin: design tokens, solid and glass materials, and React components.
 
-- `src/` is the library. `@vendlinc/vdc` exports the components, `@vendlinc/vdc/styles.css` exports the tokens and component styles.
+- `src/` is the library. `miaodesgin` exports the components, `miaodesgin/styles.css` exports the tokens and component styles.
 - `book/` is the component book (Vite app). It shows every foundation and component, with code.
 - `docs/tokens.md` records every design decision for the tokens.
 
@@ -24,8 +24,8 @@ Bun, Vite 8, React 19, Tailwind CSS 4, TypeScript, oxlint and oxfmt.
 
 ```css
 @import "tailwindcss" source(none);
-@import "@vendlinc/vdc/styles.css";
-@source "<path to @vendlinc/vdc/src>";
+@import "miaodesgin/styles.css";
+@source "<path to miaodesgin/src>";
 ```
 
 No component has motion yet. Motion is added per component after the static set is done.

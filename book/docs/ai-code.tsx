@@ -129,7 +129,7 @@ import {
   type SchemaParameter,
   type SchemaProperty,
   type WebPreviewLog,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const group = "AI Elements: Code";
@@ -601,7 +601,7 @@ function SchemaDemo() {
 function SnippetDemo() {
   return (
     <div style={{ display: "grid", gap: "0.75rem", width: "28rem", maxWidth: "100%" }}>
-      <Snippet code="bun add @vendlinc/vdc">
+      <Snippet code="bun add miaodesgin">
         <SnippetAddon>
           <SnippetText>$</SnippetText>
         </SnippetAddon>
@@ -1071,7 +1071,7 @@ export const aiCodeDocs: Doc[] = [
         title: "The highlight helper",
         note: "`highlight(code, language)` returns lines of tokens, each with `--shiki-light` and `--shiki-dark` variables in `style`. `useHighlight` wraps it for components. Other groups can render tokens with the `vdc-code-token` class.",
         demo: <span className="vdc-label">highlight(code, "tsx") → HighlightedLine[]</span>,
-        code: `import { highlight, useHighlight } from "@vendlinc/vdc";
+        code: `import { highlight, useHighlight } from "miaodesgin";
 
 const lines = await highlight("const a = 1;", "ts");
 // lines[0][0] → { content: "const", style: { "--shiki-light": "...", "--shiki-dark": "..." } }
@@ -1595,7 +1595,7 @@ const lines = useHighlight(code, "tsx"); // plain lines first, then coloured`,
         id: "default",
         title: "With and without prefix",
         demo: <SnippetDemo />,
-        code: `<Snippet code="bun add @vendlinc/vdc">
+        code: `<Snippet code="bun add miaodesgin">
   <SnippetAddon><SnippetText>$</SnippetText></SnippetAddon>
   <SnippetInput />
   <SnippetCopyButton />

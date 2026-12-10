@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
-import { Button } from "@vendlinc/vdc";
+import { Button } from "miaodesgin";
 import type { PropRow } from "./types";
 
 /** A live demo with its code folded underneath, as in a component book. */

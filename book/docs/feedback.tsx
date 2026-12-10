@@ -22,7 +22,7 @@ import {
   Skeleton,
   Spinner,
   toast,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const FEEDBACK = "Feedback & Status";
@@ -135,7 +135,7 @@ export const feedbackDocs: Doc[] = [
         title: "Toasts",
         note: "Sonner keeps layout and stacking. VDC removes its transitions until motion is designed.",
         demo: <SonnerDemo />,
-        code: `import { Toaster, toast } from "@vendlinc/vdc";
+        code: `import { Toaster, toast } from "miaodesgin";
 
 // once, at the app root
 <Toaster />

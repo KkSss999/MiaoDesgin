@@ -86,8 +86,8 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@vendlinc/vdc";
-import type { SheetSide } from "@vendlinc/vdc";
+} from "miaodesgin";
+import type { SheetSide } from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const group = "Overlays & Dialogs";
@@ -480,7 +480,7 @@ export const overlayDocs: Doc[] = [
         code: `import {
   Dialog, DialogTrigger, DialogContent, DialogHeader,
   DialogTitle, DialogDescription, DialogFooter, DialogClose,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Dialog>
   <DialogTrigger asChild><Button>Edit profile</Button></DialogTrigger>
@@ -522,7 +522,7 @@ export const overlayDocs: Doc[] = [
   AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader,
   AlertDialogTitle, AlertDialogDescription, AlertDialogFooter,
   AlertDialogCancel, AlertDialogAction,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <AlertDialog>
   <AlertDialogTrigger asChild><Button>Delete routine</Button></AlertDialogTrigger>
@@ -551,7 +551,7 @@ export const overlayDocs: Doc[] = [
         id: "sides",
         title: "Sides",
         demo: <SheetDemo />,
-        code: `import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle } from "@vendlinc/vdc";
+        code: `import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle } from "miaodesgin";
 
 <Sheet>
   <SheetTrigger asChild><Button>Open</Button></SheetTrigger>
@@ -594,7 +594,7 @@ export const overlayDocs: Doc[] = [
         code: `import {
   Drawer, DrawerTrigger, DrawerContent, DrawerHeader,
   DrawerTitle, DrawerDescription, DrawerFooter, DrawerClose,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Drawer>
   <DrawerTrigger asChild><Button>Open drawer</Button></DrawerTrigger>
@@ -632,7 +632,7 @@ export const overlayDocs: Doc[] = [
         id: "basic",
         title: "Basic",
         demo: <PopoverDemo />,
-        code: `import { Popover, PopoverTrigger, PopoverContent } from "@vendlinc/vdc";
+        code: `import { Popover, PopoverTrigger, PopoverContent } from "miaodesgin";
 
 <Popover>
   <PopoverTrigger asChild><Button>Dimensions</Button></PopoverTrigger>
@@ -652,7 +652,7 @@ export const overlayDocs: Doc[] = [
         id: "basic",
         title: "Basic",
         demo: <HoverCardDemo />,
-        code: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@vendlinc/vdc";
+        code: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "miaodesgin";
 
 <HoverCard>
   <HoverCardTrigger asChild><Button variant="ghost">@miao</Button></HoverCardTrigger>
@@ -687,7 +687,7 @@ export const overlayDocs: Doc[] = [
         id: "basic",
         title: "Basic",
         demo: <TooltipDemo />,
-        code: `import { Tooltip, TooltipTrigger, TooltipContent } from "@vendlinc/vdc";
+        code: `import { Tooltip, TooltipTrigger, TooltipContent } from "miaodesgin";
 
 <Tooltip>
   <TooltipTrigger asChild><Button variant="ghost">Hover me</Button></TooltipTrigger>
@@ -718,7 +718,7 @@ export const overlayDocs: Doc[] = [
         code: `import {
   ContextMenu, ContextMenuTrigger, ContextMenuContent,
   ContextMenuItem, ContextMenuShortcut,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <ContextMenu>
   <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
@@ -743,7 +743,7 @@ export const overlayDocs: Doc[] = [
         code: `import {
   DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
   DropdownMenuLabel, DropdownMenuItem, DropdownMenuSeparator,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild><Button>Open menu</Button></DropdownMenuTrigger>
@@ -770,7 +770,7 @@ export const overlayDocs: Doc[] = [
         demo: <MenubarDemo />,
         code: `import {
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Menubar>
   <MenubarMenu>

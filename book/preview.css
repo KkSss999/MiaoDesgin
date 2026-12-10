@@ -49,6 +49,15 @@
 .bk-theme > button {
   flex: 1;
 }
+.bk-search {
+  flex: none;
+  margin-inline: var(--space-1);
+}
+.bk-search-empty {
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
 
 .bk-link {
   display: block;

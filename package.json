@@ -1,8 +1,18 @@
 {
-  "name": "@vendlinc/vdc",
+  "name": "miaodesgin",
   "version": "0.1.0",
-  "private": true,
-  "description": "VDC, the Vendlinc design components: design tokens, solid and glass materials, and React components.",
+  "description": "MiaoDesgin tokens, materials and React components.",
+  "license": "Apache-2.0",
+  "author": "Kerye Gwent (葛文涛)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KkSss999/MiaoDesgin.git"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

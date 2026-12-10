@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { ZodType } from "zod";
 import { get, set } from "react-hook-form";
 import type { FieldErrors, FieldValues, Resolver } from "react-hook-form";
-import { Card, CardMeta, CardTitle } from "@vendlinc/vdc";
+import { Card, CardMeta, CardTitle } from "miaodesgin";
 
 /** Options shared by the three profile demos. */
 export const roles = [

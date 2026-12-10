@@ -9,10 +9,10 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "@vendlinc/vdc/styles.css",
+        find: "miaodesgin/styles.css",
         replacement: resolve(import.meta.dirname, "src/styles/index.css"),
       },
-      { find: "@vendlinc/vdc", replacement: resolve(import.meta.dirname, "src/index.ts") },
+      { find: "miaodesgin", replacement: resolve(import.meta.dirname, "src/index.ts") },
     ],
   },
   plugins: [react(), tailwindcss()],

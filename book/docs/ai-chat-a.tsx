@@ -85,14 +85,14 @@ import {
   Suggestion,
   Suggestions,
   usePromptInputController,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type {
   AttachmentData,
   ChatStatus,
   PromptInputMessage,
   QuestionResponse,
   UIMessage,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const GROUP = "AI Elements: Chat";

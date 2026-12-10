@@ -73,7 +73,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const GROUP = "Layout & Navigation";
@@ -138,13 +138,21 @@ function NavigationMenuDemo() {
   const list: CSSProperties = {
     display: "grid",
     gap: "var(--space-1)",
-    width: "22rem",
+    width: "min(22rem, calc(100vw - 4 * var(--space-5)))",
     margin: 0,
     padding: 0,
     listStyle: "none",
   };
   return (
-    <div style={{ minHeight: "15rem", width: "100%", display: "flex", justifyContent: "center" }}>
+    <div
+      style={{
+        minHeight: "17rem",
+        width: "100%",
+        display: "flex",
+        alignItems: "flex-start",
+        justifyContent: "center",
+      }}
+    >
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
@@ -447,7 +455,7 @@ function CollapsibleDemo() {
         </CollapsibleTrigger>
       </div>
       <div className="vdc-solid-1" style={{ ...item, marginTop: "var(--space-2)" }}>
-        @vendlinc/vdc
+        miaodesgin
       </div>
       <CollapsibleContent
         style={{ display: "grid", gap: "var(--space-2)", marginTop: "var(--space-2)" }}
@@ -1142,7 +1150,7 @@ export const navDocs: Doc[] = [
         id: "basic",
         title: "RTL",
         demo: <DirectionDemo />,
-        code: `import { DirectionProvider } from "@vendlinc/vdc";
+        code: `import { DirectionProvider } from "miaodesgin";
 
 <DirectionProvider dir="rtl">
   <div dir="rtl">…</div>

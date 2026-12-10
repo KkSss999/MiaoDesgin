@@ -49,7 +49,7 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const GROUP = "Form & Input";
@@ -141,7 +141,7 @@ export const formsADocs: Doc[] = [
             </div>
           </Col>
         ),
-        code: `import { Label, Input } from "@vendlinc/vdc";
+        code: `import { Label, Input } from "miaodesgin";
 
 <Label htmlFor="email">Email</Label>
 <Input id="email" />`,
@@ -184,7 +184,7 @@ export const formsADocs: Doc[] = [
             </FieldGroup>
           </FieldSet>
         ),
-        code: `import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, Input } from "@vendlinc/vdc";
+        code: `import { Field, FieldLabel, FieldDescription, FieldError, FieldGroup, Input } from "miaodesgin";
 
 <FieldGroup>
   <Field invalid>
@@ -273,7 +273,7 @@ export const formsADocs: Doc[] = [
             </ButtonGroup>
           </Row>
         ),
-        code: `import { ButtonGroup, Button } from "@vendlinc/vdc";
+        code: `import { ButtonGroup, Button } from "miaodesgin";
 
 <ButtonGroup aria-label="History">
   <Button>Archive</Button>
@@ -353,7 +353,7 @@ export const formsADocs: Doc[] = [
             </InputGroup>
           </Col>
         ),
-        code: `import { InputGroup, InputGroupAddon, InputGroupInput } from "@vendlinc/vdc";
+        code: `import { InputGroup, InputGroupAddon, InputGroupInput } from "miaodesgin";
 
 <InputGroup>
   <InputGroupAddon><Search /></InputGroupAddon>
@@ -417,7 +417,7 @@ export const formsADocs: Doc[] = [
         id: "basic",
         title: "Grouped slots",
         demo: <OtpDemo />,
-        code: `import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@vendlinc/vdc";
+        code: `import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "miaodesgin";
 
 <InputOTP maxLength={6} value={code} onChange={setCode}>
   <InputOTPGroup>
@@ -478,7 +478,7 @@ export const formsADocs: Doc[] = [
             <Textarea disabled placeholder="Disabled" aria-label="Disabled" />
           </Col>
         ),
-        code: `import { Textarea } from "@vendlinc/vdc";
+        code: `import { Textarea } from "miaodesgin";
 
 <Textarea placeholder="Describe the routine" aria-label="Description" />`,
       },
@@ -502,7 +502,7 @@ export const formsADocs: Doc[] = [
         id: "basic",
         title: "States",
         demo: <CheckboxDemo />,
-        code: `import { Checkbox, FieldLabel, Field } from "@vendlinc/vdc";
+        code: `import { Checkbox, FieldLabel, Field } from "miaodesgin";
 
 <Field orientation="horizontal">
   <Checkbox id="terms" defaultChecked />
@@ -547,7 +547,7 @@ export const formsADocs: Doc[] = [
             </RadioGroup>
           </Col>
         ),
-        code: `import { RadioGroup, RadioGroupItem, Field, FieldLabel } from "@vendlinc/vdc";
+        code: `import { RadioGroup, RadioGroupItem, Field, FieldLabel } from "miaodesgin";
 
 <RadioGroup defaultValue="comfortable" aria-label="Density">
   <Field orientation="horizontal">
@@ -598,7 +598,7 @@ export const formsADocs: Doc[] = [
             </NativeSelect>
           </Col>
         ),
-        code: `import { NativeSelect, NativeSelectOption } from "@vendlinc/vdc";
+        code: `import { NativeSelect, NativeSelectOption } from "miaodesgin";
 
 <NativeSelect aria-label="Status" defaultValue="active">
   <NativeSelectOption value="active">Active</NativeSelectOption>
@@ -631,7 +631,7 @@ export const formsADocs: Doc[] = [
         id: "basic",
         title: "Single, range and disabled",
         demo: <SliderDemo />,
-        code: `import { Slider } from "@vendlinc/vdc";
+        code: `import { Slider } from "miaodesgin";
 
 <Slider aria-label="Volume" value={value} onValueChange={setValue} />
 <Slider aria-label="Price range" defaultValue={[25, 70]} />`,
@@ -695,7 +695,7 @@ export const formsADocs: Doc[] = [
             </Toggle>
           </Row>
         ),
-        code: `import { Toggle } from "@vendlinc/vdc";
+        code: `import { Toggle } from "miaodesgin";
 
 <Toggle aria-label="Bold"><Bold /></Toggle>
 <Toggle variant="outline" defaultPressed>Italic</Toggle>`,
@@ -745,7 +745,7 @@ export const formsADocs: Doc[] = [
             </ToggleGroupItem>
           </ToggleGroup>
         ),
-        code: `import { ToggleGroup, ToggleGroupItem } from "@vendlinc/vdc";
+        code: `import { ToggleGroup, ToggleGroupItem } from "miaodesgin";
 
 <ToggleGroup type="multiple" variant="outline" aria-label="Text style">
   <ToggleGroupItem value="bold" aria-label="Bold"><Bold /></ToggleGroupItem>

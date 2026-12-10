@@ -18,7 +18,7 @@ import {
   NodeTitle,
   Panel,
   Toolbar,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 function Stage({ children, height = "22rem" }: { children: ReactNode; height?: string }) {
@@ -200,7 +200,7 @@ export const aiWorkflowDocs: Doc[] = [
         title: "Two nodes",
         stage: "inset",
         demo: <FlowDemo />,
-        code: `import { Canvas, Edge, Node, NodeHeader, NodeTitle } from "@vendlinc/vdc";
+        code: `import { Canvas, Edge, Node, NodeHeader, NodeTitle } from "miaodesgin";
 
 const nodeTypes = { step: StepNode };
 const edgeTypes = { animated: Edge.Animated };
@@ -326,7 +326,7 @@ const edgeTypes = { animated: Edge.Animated };
             ]}
           />
         ),
-        code: `import { Edge } from "@vendlinc/vdc";
+        code: `import { Edge } from "miaodesgin";
 
 const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
 

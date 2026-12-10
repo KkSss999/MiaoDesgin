@@ -21,7 +21,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 import type { Doc } from "../pages/types";
 
 const frameworks = [
@@ -197,7 +197,7 @@ export const formsBDocs: Doc[] = [
         code: `import {
   Select, SelectContent, SelectGroup, SelectItem,
   SelectLabel, SelectSeparator, SelectTrigger, SelectValue,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Select defaultValue="week">
   <SelectTrigger aria-label="Range">
@@ -256,7 +256,7 @@ export const formsBDocs: Doc[] = [
         id: "basic",
         title: "Basic",
         demo: <ComboboxDemo />,
-        code: `import { Combobox } from "@vendlinc/vdc";
+        code: `import { Combobox } from "miaodesgin";
 
 <Combobox
   aria-label="Framework"
@@ -317,7 +317,7 @@ export const formsBDocs: Doc[] = [
         code: `import {
   Command, CommandEmpty, CommandGroup, CommandInput,
   CommandItem, CommandList, CommandSeparator, CommandShortcut,
-} from "@vendlinc/vdc";
+} from "miaodesgin";
 
 <Command className="vdc-solid-3" label="Command menu">
   <CommandInput placeholder="Type a command or search…" />
@@ -373,7 +373,7 @@ export const formsBDocs: Doc[] = [
         title: "Single date",
         stage: "inset",
         demo: <CalendarSingleDemo />,
-        code: `import { Calendar } from "@vendlinc/vdc";
+        code: `import { Calendar } from "miaodesgin";
 
 const [date, setDate] = useState<Date | undefined>(new Date());
 
@@ -453,7 +453,7 @@ const [date, setDate] = useState<Date | undefined>(new Date());
         id: "basic",
         title: "Basic",
         demo: <DatePickerDemo />,
-        code: `import { DatePicker } from "@vendlinc/vdc";
+        code: `import { DatePicker } from "miaodesgin";
 
 <DatePicker aria-label="Due date" value={date} onValueChange={setDate} />`,
       },
